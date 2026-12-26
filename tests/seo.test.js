@@ -40,7 +40,7 @@ const strategy = fs.readFileSync(path.join(root, 'strategy.html'), 'utf8');
 assert.ok(strategy.includes('rel="canonical" href="https://gogocompany.in/crystalquest/strategy.html"'));
 assert.ok(strategy.includes('href="guide/"'), 'strategy guide should link to the canonical how-to-play page');
 assert.ok(!strategy.includes('href="guide.html"'));
-assert.ok(guide.includes('href="strategy.html"'), 'how-to-play guide should link to the strategy guide');
+assert.ok(guide.includes('href="../strategy.html"'), 'how-to-play guide should link to the strategy guide');
 const legacyGuide = fs.readFileSync(path.join(root, 'guide.html'), 'utf8');
 assert.match(legacyGuide, /property="og:url" content="https:\/\/gogocompany\.in\/crystalquest\/guide\/"/);
 assert.match(legacyGuide, /"url": "https:\/\/gogocompany\.in\/crystalquest\/guide\/"/);
