@@ -3,12 +3,14 @@
    Only caches with THIS app's prefix (cq-*) are ever deleted, so other apps
    served from the same origin (e.g. arrow-out under the same domain) keep
    their own caches intact. */
-var CACHE = 'cq-v26';
+var CACHE = 'cq-v27';
 var CACHE_PREFIX = 'cq-';
 var PRECACHE = [
   './',
   'index.html',
   'guide.html',
+  'guide/',
+  'strategy.html',
   'privacy.html',
   'terms.html',
   'styles.css',

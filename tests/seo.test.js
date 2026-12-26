@@ -35,6 +35,24 @@ assert.match(fs.readFileSync(path.join(root, "guide.html"), "utf8"), /noindex, f
 assert.equal([...guide.matchAll(/<h1\b/gi)].length, 1);
 assert.match(guide, /Crystal Resonance/);
 assert.match(guide, /The Guardian/);
-assert.match(page, /href="guide.html"/);
+assert.ok(page.includes('<a href="guide/">Read the full Crystal Quest match-3 guide</a>'),
+  'in-game help should link directly to the canonical guide');
+const strategy = fs.readFileSync(path.join(root, 'strategy.html'), 'utf8');
+assert.ok(strategy.includes('rel="canonical" href="https://gogocompany.in/crystalquest/strategy.html"'));
+assert.ok(strategy.includes('href="guide/"'), 'strategy guide should link to the canonical how-to-play page');
+assert.ok(!strategy.includes('href="guide.html"'));
+const strategySchemaMatch = strategy.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+assert.ok(strategySchemaMatch, 'strategy guide should expose structured data');
+const strategySchema = JSON.parse(strategySchemaMatch[1]);
+const strategyFaq = strategySchema['@graph'].find(node => node['@type'] === 'FAQPage');
+const visibleStrategyFaq = [...strategy.matchAll(/<h3>([^<]+)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
+  .map(([, question, answer]) => ({ question, answer: answer.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim() }));
+assert.deepEqual(strategyFaq.mainEntity.map(item => item.name), visibleStrategyFaq.map(item => item.question));
+assert.deepEqual(strategyFaq.mainEntity.map(item => item.acceptedAnswer.text), visibleStrategyFaq.map(item => item.answer));
+
+assert.ok(guide.includes('href="../strategy.html"'), 'how-to-play guide should link to the strategy guide');
+const legacyGuide = fs.readFileSync(path.join(root, 'guide.html'), 'utf8');
+assert.match(legacyGuide, /property="og:url" content="https:\/\/gogocompany\.in\/crystalquest\/guide\/"/);
+assert.match(legacyGuide, /"url": "https:\/\/gogocompany\.in\/crystalquest\/guide\/"/);
 
 assert.ok(page.includes('GTM-TH4NX8MH'), 'game page should load the shared GoGo analytics container');

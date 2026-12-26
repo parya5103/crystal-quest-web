@@ -155,3 +155,10 @@ details. These steps are not covered by headless CI.
 ## License
 
 Original work. See the repository owner for licensing terms.
+
+
+## SEO content routes
+
+- `guide/index.html` is the canonical, indexable how-to-play guide at `/crystalquest/guide/`.
+- `strategy.html` is the source-managed match-3 strategy guide and must remain present because the canonical guide links to it.
+- `guide.html` is a legacy noindex redirect only; in-game and editorial links must point directly to `guide/`.

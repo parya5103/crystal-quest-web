@@ -243,7 +243,7 @@ Known base-game issues (verified in README, present on main; fixed on fix branch
 - Owner confirmed the commercial target is both Website/PWA and Google Play.
 - Website target: `https://gogocompany.in/crystalquest/`. Play Store path is TWA via Bubblewrap unless a native/Capacitor wrapper is chosen for native AdMob rewarded ads.
 - Added `privacy.html` and `terms.html`, linked from the home screen. Privacy disclosures cover local game storage, offline service-worker caching, opt-in Firebase Anonymous Authentication/FCM, the device token, platform, user agent, notification preferences, GoGo Central backend, and the current disabled-ad state. The public GoGo Company contact address officialgogocompany@gmail.com is linked from the policy; owner must verify the inbox is monitored and confirm the backend retention/deletion process before submission. Added 192x192 and 512x512 PNG launcher icons, plus a separate safe-zone maskable 512x512 icon for PWA/TWA packaging.
-- Service worker cache bumped to `cq-v26`; precaches `guide.html`, `privacy.html`, `terms.html`, `js/gogo-notifications.js`, and 192/512 PNG icons plus a dedicated 512px safe-zone maskable icon. Navigation responses are cached under their own URLs so visiting a legal page cannot overwrite the offline game shell, and offline navigation returns the requested cached page before falling back to the game.
+- Service worker cache bumped to `cq-v27`; precaches the canonical `guide/` route and `strategy.html` plus the legacy `guide.html` alias, `privacy.html`, `terms.html`, `js/gogo-notifications.js`, and 192/512 PNG icons plus a dedicated 512px safe-zone maskable icon. Navigation responses are cached under their own URLs so visiting a legal page cannot overwrite the offline game shell, and offline navigation returns the requested cached page before falling back to the game.
 - `android/README.md` now distinguishes web ads from native AdMob rewarded ads, explains TWA/assetlinks root requirements, and lists owner-side Play Console/AAB blockers. Current Google Play requirement recorded in android/README.md: Android 16 / API 36 for new apps and updates as of 31 Aug 2026; re-check in Play Console at submission.
 - Added `tests/launch-readiness.test.js` to CI. It is expected to pass after the legal pages, links, offline cache and Android documentation are present.
 - Still not verified: live browser visual/runtime QA, real Android install/offline/update QA, final Digital Asset Links package/fingerprint, signed AAB, Play Console account/declarations, certified CMP, AdSense provider approval/slot activation, and any native AdMob bridge. Ads remain fail-closed/disabled.
@@ -253,7 +253,8 @@ Known base-game issues (verified in README, present on main; fixed on fix branch
 Source-inspected at main 2eadd604 (post PR #46). Changes recorded from merge history and repository listing:
 
 - PR #45 (2026-11-21): game page-view tracking added (analytics; web build).
-- PR #46 (2026-11-22): SEO guide landing page guide.html added (canonical guide content; standalone site link).
+- PR #46 (2026-11-22): SEO guide landing page added. Current canonical content lives at `guide/index.html` (`/crystalquest/guide/`); `guide.html` is a noindex redirect alias.
+- SEO content ownership: keep `strategy.html` in this source repository because `guide/index.html` links to it and the central GoGo product sync uses rsync --delete.
 - Dependabot merged action bumps: actions/upload-artifact v4 -> 7, actions/setup-java 5.0.0 ->
   6.3.0, gradle/actions v4 -> 6 (2026-11-21).
 - AGENTS.md (agent operating rules) was missing and is added by this same documentation PR.
