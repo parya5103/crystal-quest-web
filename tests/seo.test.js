@@ -35,7 +35,8 @@ assert.match(fs.readFileSync(path.join(root, "guide.html"), "utf8"), /noindex, f
 assert.equal([...guide.matchAll(/<h1\b/gi)].length, 1);
 assert.match(guide, /Crystal Resonance/);
 assert.match(guide, /The Guardian/);
-assert.match(page, /href="guide\/"/, 'in-game help should link directly to the canonical guide');
+assert.ok(page.includes('<a href="guide/">Read the full Crystal Quest match-3 guide</a>'),
+  'in-game help should link directly to the canonical guide');
 const strategy = fs.readFileSync(path.join(root, 'strategy.html'), 'utf8');
 assert.ok(strategy.includes('rel="canonical" href="https://gogocompany.in/crystalquest/strategy.html"'));
 assert.ok(strategy.includes('href="guide/"'), 'strategy guide should link to the canonical how-to-play page');
