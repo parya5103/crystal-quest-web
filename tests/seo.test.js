@@ -35,6 +35,9 @@ assert.match(fs.readFileSync(path.join(root, "guide.html"), "utf8"), /noindex, f
 assert.equal([...guide.matchAll(/<h1\b/gi)].length, 1);
 assert.match(guide, /Crystal Resonance/);
 assert.match(guide, /The Guardian/);
-assert.match(page, /href="guide.html"/);
+assert.match(page, /href="guide\/"/, 'in-game help should link directly to the canonical guide');
+const legacyGuide = fs.readFileSync(path.join(root, 'guide.html'), 'utf8');
+assert.match(legacyGuide, /property="og:url" content="https:\/\/gogocompany\.in\/crystalquest\/guide\/"/);
+assert.match(legacyGuide, /"url": "https:\/\/gogocompany\.in\/crystalquest\/guide\/"/);
 
 assert.ok(page.includes('GTM-TH4NX8MH'), 'game page should load the shared GoGo analytics container');
